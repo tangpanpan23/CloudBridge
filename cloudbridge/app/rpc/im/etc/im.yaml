@@ -1,0 +1,46 @@
+Name: im-rpc
+ListenOn: 0.0.0.0:8083
+Mode: dev
+
+# 数据库配置
+DB:
+  DataSource: root:password@tcp(localhost:3306)/cloudbridge?charset=utf8mb4&parseTime=true&loc=Local
+
+# Redis 配置
+Redis:
+  Host: localhost:6379
+  Type: node
+  Pass: ""
+
+# 缓存配置
+Cache:
+  - Host: localhost:6379
+    Type: node
+
+# 云信IM配置
+YunXin:
+  AppKey: your-app-key
+  AppSecret: your-app-secret
+  BaseUrl: https://api.netease.im/nimserver
+  Timeout: 30s
+  RetryTimes: 3
+  RetryDelay: 2s
+
+# 企业微信配置 (用于发送消息)
+Wechat:
+  CorpId: your-corp-id
+  CorpSecret: your-corp-secret
+  Token: your-token
+  EncodingAesKey: your-encoding-aes-key
+
+# 会话配置
+Conversation:
+  MaxIdleTime: 1800  # 30分钟无消息自动关闭
+  MaxMessages: 1000  # 会话最大消息数
+  CacheExpire: 3600  # 会话缓存1小时
+
+# 日志配置
+Log:
+  ServiceName: im-rpc
+  Level: info
+  Encoding: json

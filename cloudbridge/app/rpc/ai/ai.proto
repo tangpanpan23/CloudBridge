@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package ai;
+option go_package = "./ai";
+
+// AI服务定义
+service AIService {
+    // 生成回复
+    rpc GenerateReply(GenerateReplyReq) returns (GenerateReplyResp);
+
+    // 检查触发条件
+    rpc CheckTrigger(CheckTriggerReq) returns (CheckTriggerResp);
+
+    // 学习和训练
+    rpc TrainModel(TrainModelReq) returns (TrainModelResp);
+}
+
+// 生成回复请求
+message GenerateReplyReq {
+    string conversation_id = 1;  // 会话ID
+    string customer_id = 2;      // 客户ID
+    string message_content = 3;  // 消息内容
+    repeated string history = 4; // 历史消息
+    map<string, string> context = 5; // 上下文信息
+}
+
+// 生成回复响应
+message GenerateReplyResp {
+    int32 code = 1;
+    string message = 2;
+    ReplyData data = 3;
+}
+
+message ReplyData {
+    string reply_content = 1;    // 回复内容
+    string reply_type = 2;       // 回复类型
+    bool need_transfer = 3;      // 是否需要转人工
+    int32 confidence = 4;        // 置信度
+    string category = 5;         // 分类
+}
+
+// 检查触发条件请求
+message CheckTriggerReq {
+    string message_content = 1;  // 消息内容
+    string customer_id = 2;      // 客户ID
+}
+
+// 检查触发条件响应
+message CheckTriggerResp {
+    int32 code = 1;
+    string message = 2;
+    TriggerData data = 3;
+}
+
+message TriggerData {
+    bool should_trigger = 1;     // 是否触发AI回复
+    string trigger_type = 2;     // 触发类型
+    string matched_rule = 3;     // 匹配的规则
+    int32 priority = 4;          // 优先级
+}
+
+// 训练模型请求
+message TrainModelReq {
+    string model_type = 1;       // 模型类型
+    repeated TrainingData data = 2; // 训练数据
+}
+
+message TrainingData {
+    string question = 1;
+    string answer = 2;
+    string category = 3;
+}
+
+// 训练模型响应
+message TrainModelResp {
+    int32 code = 1;
+    string message = 2;
+    TrainResult data = 3;
+}
+
+message TrainResult {
+    bool success = 1;
+    string model_version = 2;
+    double accuracy = 3;
+}

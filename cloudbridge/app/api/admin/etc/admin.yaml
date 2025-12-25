@@ -1,0 +1,30 @@
+Name: admin-api
+Host: 0.0.0.0
+Port: 8081
+Mode: dev
+
+# JWT 配置
+JwtAuth:
+  AccessSecret: your-secret-key
+  AccessExpire: 86400
+
+# 数据库配置
+DB:
+  DataSource: root:password@tcp(localhost:3306)/cloudbridge?charset=utf8mb4&parseTime=true&loc=Local
+
+# Redis 配置
+Redis:
+  Host: localhost:6379
+  Type: node
+  Pass: ""
+
+# 缓存配置
+Cache:
+  - Host: localhost:6379
+    Type: node
+
+# 日志配置
+Log:
+  ServiceName: admin-api
+  Level: info
+  Encoding: json

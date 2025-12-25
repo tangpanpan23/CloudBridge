@@ -1,0 +1,54 @@
+Name: gateway-api
+Host: 0.0.0.0
+Port: 8080
+Mode: dev
+
+# JWT 配置
+JwtAuth:
+  AccessSecret: your-secret-key
+  AccessExpire: 86400
+
+# 数据库配置
+DB:
+  DataSource: root:password@tcp(localhost:3306)/cloudbridge?charset=utf8mb4&parseTime=true&loc=Local
+
+# Redis 配置
+Redis:
+  Host: localhost:6379
+  Type: node
+  Pass: ""
+
+# 缓存配置
+Cache:
+  - Host: localhost:6379
+    Type: node
+
+# 企业微信配置
+Wechat:
+  CorpId: your-corp-id
+  CorpSecret: your-corp-secret
+  Token: your-token
+  EncodingAesKey: your-encoding-aes-key
+  CallbackUrl: https://your-gateway.com/callback/wecom
+
+# 云信IM配置
+YunXin:
+  AppKey: your-app-key
+  AppSecret: your-app-secret
+  BaseUrl: https://api.netease.im/nimserver
+
+# AI服务配置
+AI:
+  ServiceUrl: localhost:8082
+  Timeout: 30s
+
+# IM服务配置
+IM:
+  ServiceUrl: localhost:8083
+  Timeout: 30s
+
+# 日志配置
+Log:
+  ServiceName: gateway-api
+  Level: info
+  Encoding: json

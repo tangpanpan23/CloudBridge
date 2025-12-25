@@ -1,0 +1,236 @@
+// Admin API Types
+type (
+	// 路由规则相关
+	RouteRuleListResp {
+		Code    int         `json:"code"`
+		Message string      `json:"message"`
+		Data    RouteRuleData `json:"data"`
+	}
+
+	RouteRuleData {
+		List     []RouteRuleInfo `json:"list"`
+		Total    int64           `json:"total"`
+		PageSize int64           `json:"page_size"`
+		Page     int64           `json:"page"`
+	}
+
+	RouteRuleInfo {
+		Id          int64  `json:"id"`
+		RuleName    string `json:"rule_name"`
+		Priority    int    `json:"priority"`
+		Conditions  string `json:"conditions"`  // JSON字符串
+		Actions     string `json:"actions"`     // JSON字符串
+		Status      string `json:"status"`
+		CreatedAt   string `json:"created_at"`
+		UpdatedAt   string `json:"updated_at"`
+	}
+
+	CreateRouteRuleReq {
+		RuleName   string `json:"rule_name"`
+		Priority   int    `json:"priority"`
+		Conditions string `json:"conditions"`  // JSON字符串
+		Actions    string `json:"actions"`     // JSON字符串
+	}
+
+	UpdateRouteRuleReq {
+		Id         int64  `json:"id"`
+		RuleName   string `json:"rule_name,optional"`
+		Priority   int    `json:"priority,optional"`
+		Conditions string `json:"conditions,optional"`
+		Actions    string `json:"actions,optional"`
+		Status     string `json:"status,optional"`
+	}
+
+	// 知识库相关
+	KnowledgeListReq {
+		Category  string `json:"category,optional"`
+		Status    string `json:"status,optional"`
+		Keyword   string `json:"keyword,optional"`
+		PageSize  int64  `json:"page_size,optional,default=10"`
+		Page      int64  `json:"page,optional,default=1"`
+	}
+
+	KnowledgeListResp {
+		Code    int              `json:"code"`
+		Message string           `json:"message"`
+		Data    KnowledgeData    `json:"data"`
+	}
+
+	KnowledgeData {
+		List     []KnowledgeInfo `json:"list"`
+		Total    int64           `json:"total"`
+		PageSize int64           `json:"page_size"`
+		Page     int64           `json:"page"`
+	}
+
+	KnowledgeInfo {
+		Id           int64  `json:"id"`
+		Question     string `json:"question"`
+		Answer       string `json:"answer"`
+		Keywords     string `json:"keywords"`
+		Category     string `json:"category"`
+		TriggerWords string `json:"trigger_words"`
+		Priority     int    `json:"priority"`
+		Status       string `json:"status"`
+		CreatedAt    string `json:"created_at"`
+		UpdatedAt    string `json:"updated_at"`
+	}
+
+	AddKnowledgeReq {
+		Question     string `json:"question"`
+		Answer       string `json:"answer"`
+		Keywords     string `json:"keywords,optional"`
+		Category     string `json:"category,optional"`
+		TriggerWords string `json:"trigger_words,optional"`
+		Priority     int    `json:"priority,optional"`
+	}
+
+	UpdateKnowledgeReq {
+		Id           int64  `json:"id"`
+		Question     string `json:"question,optional"`
+		Answer       string `json:"answer,optional"`
+		Keywords     string `json:"keywords,optional"`
+		Category     string `json:"category,optional"`
+		TriggerWords string `json:"trigger_words,optional"`
+		Priority     int    `json:"priority,optional"`
+		Status       string `json:"status,optional"`
+	}
+
+	// 客户管理相关
+	CustomerListReq {
+		SearchKey string `json:"search_key,optional"`
+		Status    string `json:"status,optional"`
+		PageSize  int64  `json:"page_size,optional,default=10"`
+		Page      int64  `json:"page,optional,default=1"`
+	}
+
+	CustomerListResp {
+		Code    int            `json:"code"`
+		Message string         `json:"message"`
+		Data    CustomerData   `json:"data"`
+	}
+
+	CustomerData {
+		List     []CustomerInfo `json:"list"`
+		Total    int64          `json:"total"`
+		PageSize int64          `json:"page_size"`
+		Page     int64          `json:"page"`
+	}
+
+	CustomerInfo {
+		Id            string `json:"id"`
+		Name          string `json:"name"`
+		Avatar        string `json:"avatar,optional"`
+		Phone         string `json:"phone,optional"`
+		Email         string `json:"email,optional"`
+		Tags          string `json:"tags,optional"`
+		LastMessageAt string `json:"last_message_at"`
+		Status        string `json:"status"`
+		CreatedAt     string `json:"created_at"`
+	}
+
+	CustomerDetailResp {
+		Code    int            `json:"code"`
+		Message string         `json:"message"`
+		Data    CustomerDetail `json:"data"`
+	}
+
+	CustomerDetail {
+		CustomerInfo
+		Conversations []ConversationInfo `json:"conversations"`
+		Statistics    CustomerStatistics `json:"statistics"`
+	}
+
+	CustomerStatistics {
+		TotalConversations int64 `json:"total_conversations"`
+		TotalMessages      int64 `json:"total_messages"`
+		AvgResponseTime    int64 `json:"avg_response_time"`
+		SatisfactionScore  float64 `json:"satisfaction_score"`
+	}
+
+	// 会话管理相关
+	ConversationListReq {
+		CustomerId string `json:"customer_id,optional"`
+		EmployeeId string `json:"employee_id,optional"`
+		Status     string `json:"status,optional"`
+		StartTime  string `json:"start_time,optional"`
+		EndTime    string `json:"end_time,optional"`
+		PageSize   int64  `json:"page_size,optional,default=10"`
+		Page       int64  `json:"page,optional,default=1"`
+	}
+
+	ConversationListResp {
+		Code    int                `json:"code"`
+		Message string             `json:"message"`
+		Data    ConversationData   `json:"data"`
+	}
+
+	ConversationData {
+		List     []ConversationInfo `json:"list"`
+		Total    int64              `json:"total"`
+		PageSize int64              `json:"page_size"`
+		Page     int64              `json:"page"`
+	}
+
+	ConversationInfo {
+		Id            string `json:"id"`
+		CustomerId    string `json:"customer_id"`
+		CustomerName  string `json:"customer_name"`
+		EmployeeId    string `json:"employee_id"`
+		EmployeeName  string `json:"employee_name"`
+		Status        string `json:"status"`
+		LastMessage   string `json:"last_message"`
+		MessageCount  int64  `json:"message_count"`
+		CreatedAt     string `json:"created_at"`
+		UpdatedAt     string `json:"updated_at"`
+	}
+
+	ConversationDetailResp {
+		Code    int                   `json:"code"`
+		Message string                `json:"message"`
+		Data    ConversationDetail    `json:"data"`
+	}
+
+	ConversationDetail {
+		ConversationInfo
+		Messages []MessageInfo `json:"messages"`
+	}
+
+	MessageInfo {
+		Id         string `json:"id"`
+		Content    string `json:"content"`
+		MsgType    string `json:"msg_type"`
+		SenderId   string `json:"sender_id"`
+		SenderName string `json:"sender_name"`
+		SenderType string `json:"sender_type"`
+		Status     string `json:"status"`
+		CreatedAt  string `json:"created_at"`
+	}
+
+	// 统计报表相关
+	StatisticsResp {
+		Code    int         `json:"code"`
+		Message string      `json:"message"`
+		Data    Statistics  `json:"data"`
+	}
+
+	Statistics {
+		TotalCustomers      int64            `json:"total_customers"`
+		TotalConversations  int64            `json:"total_conversations"`
+		TotalMessages       int64            `json:"total_messages"`
+		ActiveConversations int64            `json:"active_conversations"`
+		AvgResponseTime     int64            `json:"avg_response_time"`
+		MessageTrend        []MessageTrend   `json:"message_trend"`
+		ConversationTrend   []ConversationTrend `json:"conversation_trend"`
+	}
+
+	MessageTrend {
+		Date  string `json:"date"`
+		Count int64  `json:"count"`
+	}
+
+	ConversationTrend {
+		Date  string `json:"date"`
+		Count int64  `json:"count"`
+	}
+)

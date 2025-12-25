@@ -1,0 +1,134 @@
+syntax = "proto3";
+
+package im;
+option go_package = "./im";
+
+// IM服务定义
+service IMService {
+    // 发送消息
+    rpc SendMessage(SendMessageReq) returns (SendMessageResp);
+
+    // 创建会话
+    rpc CreateConversation(CreateConversationReq) returns (CreateConversationResp);
+
+    // 关闭会话
+    rpc CloseConversation(CloseConversationReq) returns (CloseConversationResp);
+
+    // 转接会话
+    rpc TransferConversation(TransferConversationReq) returns (TransferConversationResp);
+
+    // 获取会话消息
+    rpc GetConversationMessages(GetConversationMessagesReq) returns (GetConversationMessagesResp);
+}
+
+// 发送消息请求
+message SendMessageReq {
+    string conversation_id = 1;  // 会话ID
+    string from_user_id = 2;     // 发送者ID
+    string from_user_type = 3;   // 发送者类型 (customer/employee)
+    string to_user_id = 4;       // 接收者ID
+    string to_user_type = 5;     // 接收者类型
+    string content = 6;          // 消息内容
+    string msg_type = 7;         // 消息类型
+    string attachment_url = 8;   // 附件URL
+    map<string, string> metadata = 9; // 元数据
+}
+
+// 发送消息响应
+message SendMessageResp {
+    int32 code = 1;
+    string message = 2;
+    MessageData data = 3;
+}
+
+message MessageData {
+    string message_id = 1;       // 消息ID
+    string conversation_id = 2;  // 会话ID
+    int64 timestamp = 3;         // 时间戳
+    string status = 4;           // 发送状态
+}
+
+// 创建会话请求
+message CreateConversationReq {
+    string customer_id = 1;      // 客户ID
+    string customer_name = 2;    // 客户名称
+    string employee_id = 3;      // 客服ID
+    string channel = 4;          // 渠道 (wechat/im)
+    map<string, string> metadata = 5; // 元数据
+}
+
+// 创建会话响应
+message CreateConversationResp {
+    int32 code = 1;
+    string message = 2;
+    ConversationData data = 3;
+}
+
+message ConversationData {
+    string conversation_id = 1;  // 会话ID
+    string status = 2;           // 会话状态
+    int64 created_at = 3;        // 创建时间
+}
+
+// 关闭会话请求
+message CloseConversationReq {
+    string conversation_id = 1;  // 会话ID
+    string closed_by = 2;        // 关闭者ID
+    string reason = 3;           // 关闭原因
+}
+
+// 关闭会话响应
+message CloseConversationResp {
+    int32 code = 1;
+    string message = 2;
+}
+
+// 转接会话请求
+message TransferConversationReq {
+    string conversation_id = 1;  // 会话ID
+    string from_employee_id = 2; // 原客服ID
+    string to_employee_id = 3;   // 新客服ID
+    string transfer_reason = 4;  // 转接原因
+    string transfer_note = 5;    // 转接备注
+}
+
+// 转接会话响应
+message TransferConversationResp {
+    int32 code = 1;
+    string message = 2;
+}
+
+// 获取会话消息请求
+message GetConversationMessagesReq {
+    string conversation_id = 1;  // 会话ID
+    int64 limit = 2;             // 限制条数
+    int64 offset = 3;            // 偏移量
+    string start_time = 4;       // 开始时间
+    string end_time = 5;         // 结束时间
+}
+
+// 获取会话消息响应
+message GetConversationMessagesResp {
+    int32 code = 1;
+    string message = 2;
+    MessagesData data = 3;
+}
+
+message MessagesData {
+    repeated MessageInfo messages = 1;
+    int64 total = 2;
+}
+
+message MessageInfo {
+    string message_id = 1;
+    string conversation_id = 2;
+    string from_user_id = 3;
+    string from_user_type = 4;
+    string to_user_id = 5;
+    string to_user_type = 6;
+    string content = 7;
+    string msg_type = 8;
+    string status = 9;
+    int64 timestamp = 10;
+    map<string, string> metadata = 11;
+}

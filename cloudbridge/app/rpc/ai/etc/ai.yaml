@@ -1,0 +1,39 @@
+Name: ai-rpc
+ListenOn: 0.0.0.0:8082
+Mode: dev
+
+# 数据库配置
+DB:
+  DataSource: root:password@tcp(localhost:3306)/cloudbridge?charset=utf8mb4&parseTime=true&loc=Local
+
+# Redis 配置
+Redis:
+  Host: localhost:6379
+  Type: node
+  Pass: ""
+
+# 缓存配置
+Cache:
+  - Host: localhost:6379
+    Type: node
+
+# AI模型配置
+AI:
+  Provider: openai  # openai, azure, local
+  ApiKey: your-api-key
+  BaseUrl: https://api.openai.com/v1
+  Model: gpt-3.5-turbo
+  MaxTokens: 2000
+  Temperature: 0.7
+  Timeout: 30s
+
+# 知识库配置
+KnowledgeBase:
+  CacheExpire: 300  # 5分钟缓存
+  MaxHistory: 10    # 最大历史消息数
+
+# 日志配置
+Log:
+  ServiceName: ai-rpc
+  Level: info
+  Encoding: json

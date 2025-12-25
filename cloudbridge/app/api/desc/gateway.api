@@ -1,0 +1,34 @@
+// Gateway API Types
+type (
+	// 企业微信回调请求
+	WechatCallbackReq {
+		MsgSignature string `json:"msg_signature"`         // 消息签名
+		Timestamp    string `json:"timestamp"`             // 时间戳
+		Nonce        string `json:"nonce"`                  // 随机数
+		Echostr      string `json:"echostr,optional"`       // 验证字符串
+		EncryptType  string `json:"encrypt_type,optional"`  // 加密类型
+		MsgEncrypt   string `json:"msg_encrypt,optional"`   // 加密消息
+	}
+
+	// 企业微信回调响应
+	WechatCallbackResp {
+		Content string `json:"content"` // 返回内容
+	}
+
+	// 内部消息请求
+	InternalMessageReq {
+		ConversationId string `json:"conversation_id"`     // 会话ID
+		FromUserId     string `json:"from_user_id"`         // 发送者ID
+		ToUserId       string `json:"to_user_id"`           // 接收者ID
+		Content        string `json:"content"`              // 消息内容
+		MsgType        string `json:"msg_type"`             // 消息类型
+		AttachmentUrl  string `json:"attachment_url,optional"` // 附件URL
+	}
+
+	// 通用响应
+	CommonResp {
+		Code    int    `json:"code"`
+		Message string `json:"message"`
+		Data    any    `json:"data,omitempty"`
+	}
+)
